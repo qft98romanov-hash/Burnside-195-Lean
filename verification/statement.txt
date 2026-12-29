@@ -1,0 +1,130 @@
+Burnside253.infinite195 : Infinite (FreeGroup (Fin 2) ⧸ Subgroup.normalClosure {g | ∃ x, g = x ^ 195})
+'Burnside253.infinite195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.infinite_all_bases195.{u} (ι : Type u) [Nontrivial ι] :
+  Infinite (FreeGroup ι ⧸ Subgroup.normalClosure {g | ∃ x, g = x ^ 195})
+'Burnside253.infinite_all_bases195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.infinite_multiples195.{u} (ι : Type u) [Nontrivial ι] (n : ℕ) (dv : 195 ∣ n) :
+  Infinite (FreeGroup ι ⧸ Burnside253.powersOn ι n)
+'Burnside253.infinite_multiples195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.narrow_195 : Burnside253.NarrowStep195
+'Burnside253.narrow_195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.reduced_195 : Burnside253.Paths.Hub.ReducedStep 195
+'Burnside253.reduced_195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Binary.direct195 : Infinite (BurnsideOdd.Burnside 2 195)
+'Burnside253.Binary.direct195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Binary.ball195 (r : ℕ) :
+  ∃ f,
+    (∀ (x : Fin r → Bool), List.length (f x) = 2 * r ∧ FreeGroup.IsReduced (f x)) ∧
+      Function.Injective fun x => Burnside253.Binary.image 195 (f x)
+'Burnside253.Binary.ball195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Direct.power75 :
+  Set.InjOn (Burnside253.Binary.image 195) {w | FreeGroup.IsReduced w ∧ Burnside253.Direct.Avoids 75 w}
+'Burnside253.Direct.power75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Direct.normal195 :
+  Set.InjOn (Burnside253.Binary.image 195) {w | Burnside253.First.NF 195 w ∧ List.length w ≤ 151}
+'Burnside253.Direct.normal195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Direct.reduced195 :
+  Set.InjOn (Burnside253.Binary.image 195) {w | FreeGroup.IsReduced w ∧ List.length w ≤ 97}
+'Burnside253.Direct.reduced195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Binary.infinite_binary (n : ℕ) (hn : 195 ≤ n) (ho : n % 2 = 1) (h195 : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n) : Infinite (BurnsideOdd.Burnside 2 n)
+'Burnside253.Binary.infinite_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Binary.separation45 (n : ℕ) (hn : 195 ≤ n) (ho : n % 2 = 1) (h195 : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n) :
+  Set.InjOn (Burnside253.Binary.image n) {w | FreeGroup.IsReduced w ∧ Burnside253.Binary.Avoids45 w}
+'Burnside253.Binary.separation45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Binary.encode_injective (n : ℕ) (hn : 195 ≤ n) (ho : n % 2 = 1) (h195 : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n) :
+  Function.Injective fun s => Burnside253.Binary.image n (Burnside253.Binary.word s)
+'Burnside253.Binary.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.Hub.product_fast {n k : ℕ} {T : BurnsideOdd.TowerFull 2 n 10 0 ↑k} (hn : 195 ≤ n) (ho : n % 2 = 1)
+  (hs : Burnside253.Selection.UpTo T k) (hk : 0 < k) (mix : Burnside253.Paths.Hub.Mix T)
+  (six : Burnside253.Paths.Hub.Splice6 T) (fork : Burnside253.Paths.WindowTurn.NearPay T) :
+  Burnside253.Paths.Hub.IH10At hn T
+'Burnside253.Paths.Hub.product_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.Hub.selectedTower195 {n : ℕ} (lb : 195 ≤ n) (ho : n % 2 = 1) (hn : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n) : ∃ T, ∀ (r : ℕ), r ≠ 2 → T.RelSpecAt r
+'Burnside253.Paths.Hub.selectedTower195' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.Hub.tower_nf {n : ℕ} (lb : 195 ≤ n) (ho : n % 2 = 1) (hn : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n)
+  (prod :
+    ∀ (j : ℕ) (T : BurnsideOdd.TowerFull 2 n 10 0 ↑(j + 1)),
+      Burnside253.Selection.UpTo T (j + 1) →
+        Burnside253.Paths.Hub.Mix T →
+          Burnside253.Paths.Hub.Splice6 T →
+            Burnside253.Paths.WindowTurn.NearPay T → Burnside253.Paths.Hub.IH10At lb T) :
+  ∃ T,
+    (∀ (r : ℕ), r ≠ 2 → T.RelSpecAt r) ∧
+      Burnside253.Direct.Retains T (n - 44) ∧ ∀ (A : BurnsideOdd.Wd 2), A ∈ T.Can 1 ↔ Burnside253.First.NF n A
+'Burnside253.Paths.Hub.tower_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.Hub.via_residue {n : ℕ} (lb : 195 ≤ n) (ho : n % 2 = 1) (hn : n = 195)
+  (res : Burnside253.Paths.Hub.ReducedStep n)
+  (prod :
+    ∀ (j : ℕ) (T : BurnsideOdd.TowerFull 2 n 10 0 ↑(j + 1)),
+      Burnside253.Selection.UpTo T (j + 1) →
+        Burnside253.Paths.Hub.Mix T →
+          Burnside253.Paths.Hub.Splice6 T →
+            Burnside253.Paths.WindowTurn.NearPay T → Burnside253.Paths.Hub.IH10At lb T) :
+  Infinite (BurnsideOdd.Burnside 2 n)
+'Burnside253.Paths.Hub.via_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.WindowTurn.NearPay.step {m n k : ℕ} {T : BurnsideOdd.TowerFull m n 10 0 ↑k}
+  {T' : BurnsideOdd.TowerFull m n 10 0 ↑(k + 1)} [Burnside253.Paths.Hub.Stable T] [Burnside253.Paths.Hub.Splice6 T]
+  (mix : Burnside253.Paths.Hub.Mix T') (hn : n = 195) (sel : Burnside253.Selection.UpTo T k) (pos : 0 < k)
+  (can : T'.Can (k + 1) = Burnside253.Paths.Hub.Decided.fixedWords T)
+  (rels : ∀ j ≤ k + 1, T'.Rel j = (BurnsideOdd.Ind.setData T (Burnside253.Step.withRoots T)).Rel j)
+  (res : Burnside253.Paths.WindowTurn.Remainder T T') : Burnside253.Paths.WindowTurn.NearPay T'
+'Burnside253.Paths.WindowTurn.NearPay.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.WindowTurn.hush_impossible {m n k : ℕ} {T : BurnsideOdd.TowerFull m n 10 0 ↑k} {hn : 1 ≤ n}
+  {L P Q Z R X D E a U V M G F : BurnsideOdd.Wd m} [Burnside253.Paths.Hub.Stable T] [Burnside253.Paths.Hub.Splice6 T]
+  (prep : Burnside253.Paths.Hub.Prepared T hn L E R U M V D) (lb : 195 ≤ n)
+  (left : X ∈ Burnside253.Paths.Hub.Decided.fixedWords T) (right : Z ∈ Burnside253.Paths.Hub.Decided.fixedWords T)
+  (pre : L <+: X) (suf : R <:+ Z) (ml : ¬Burnside253.Paths.Hub.ReachesLeft D L F)
+  (mr : ¬Burnside253.Paths.Hub.ReachesRight D R G) (structured : Burnside253.Paths.WindowTurn.QuietCenter T hn M)
+  (win : Burnside253.Paths.WindowTurn.CheapInput T hn X Z (U ++ M ++ V)) (ha : Burnside253.Paths.Hub.NewFree T a)
+  (word : D = P ++ (List.replicate 113 a).flatten ++ Q) (late : List.length P + 92 * List.length a ≤ List.length F)
+  (early : List.length F ≤ List.length P + 94 * List.length a)
+  (room : List.length F + 8 * List.length a + List.length G ≤ List.length D)
+  (calm :
+    ∀ {one : 1 ≤ n} {q : ℕ} {I : Burnside253.Paths.Square.Span},
+      Burnside253.Paths.Square.Rich (Burnside253.Paths.nextRoots T one) D q I →
+        List.length P < I.start → I.stop < List.length P + 113 * List.length a → False) :
+  False
+'Burnside253.Paths.WindowTurn.hush_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.WindowTurn.no_rich_inside {m n k : ℕ} {T : BurnsideOdd.TowerFull m n 10 0 ↑k} {hn : 1 ≤ n}
+  {L P Q Z R X D E a U V M G F : BurnsideOdd.Wd m} [Burnside253.Paths.Hub.Stable T] (mix : Burnside253.Paths.Hub.Mix T)
+  (prep : Burnside253.Paths.Hub.Prepared T hn L E R U M V D) (lb : 195 ≤ n)
+  (left : X ∈ Burnside253.Paths.Hub.Decided.fixedWords T) (right : Z ∈ Burnside253.Paths.Hub.Decided.fixedWords T)
+  (pre : L <+: X) (suf : R <:+ Z) (ml : ¬Burnside253.Paths.Hub.ReachesLeft D L F)
+  (mr : ¬Burnside253.Paths.Hub.ReachesRight D R G)
+  (structured : Burnside253.Paths.WindowTurn.SplitCenter (Burnside253.Paths.nextRoots T hn) M)
+  (ha : Burnside253.Paths.Hub.NewFree T a) (word : D = P ++ (List.replicate 113 a).flatten ++ Q)
+  (late : List.length P + 92 * List.length a ≤ List.length F)
+  (early : List.length F ≤ List.length P + 94 * List.length a)
+  (room : List.length F + 8 * List.length a + List.length G ≤ List.length D) :
+  ¬∃ q I,
+      Burnside253.Paths.Square.Rich (Burnside253.Paths.nextRoots T hn) D q I ∧
+        List.length P < I.start ∧ I.stop < List.length P + 113 * List.length a
+'Burnside253.Paths.WindowTurn.no_rich_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Paths.WindowTurn.narrow_rank {m n k : ℕ} {T : BurnsideOdd.TowerFull m n 10 0 ↑k}
+  {B R W a b H S F : BurnsideOdd.Wd m} {T' : BurnsideOdd.TowerFull m n 10 0 ↑(k + 1)} [Burnside253.Paths.Hub.Stable T]
+  [Burnside253.Paths.Hub.Splice6 T] (mix : Burnside253.Paths.Hub.Mix T) (lb : 195 ≤ n) (odd : n % 2 = 1)
+  (sel : Burnside253.Selection.UpTo T k) (pos : 0 < k)
+  (can : T'.Can (k + 1) = Burnside253.Paths.Hub.Decided.fixedWords T)
+  (rels : ∀ j ≤ k + 1, T'.Rel j = (BurnsideOdd.Ind.setData T (Burnside253.Step.withRoots T)).Rel j)
+  (oldProduct : Burnside253.Paths.WindowTurn.QuietClear T lb)
+  (split : Burnside253.Paths.WindowTurn.PreviousProduct T lb) (finish : Burnside253.Paths.WindowTurn.NoHush T ⋯)
+  (r : Burnside253.Paths.Ready T' (Burnside253.Step.withRoots T') F H R a S)
+  (sub : H ++ B ++ W <+: (List.replicate n a).flatten)
+  (large : 113 * List.length a < List.length H + List.length B + List.length W)
+  (hb : Burnside253.Selection.Root T' (k + 1) b) (lt : List.length a < List.length b)
+  (recov : Burnside253.Paths.WindowTurn.RecoverArm T' (F ++ H ++ R) (F ++ (H ++ B)) W b)
+  (late : 92 * List.length a ≤ List.length H) (early : List.length H ≤ 94 * List.length a) (wide : 0 < List.length W) :
+  False
+'Burnside253.Paths.WindowTurn.narrow_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Direct.kernel_union {m n τ : ℕ} {T : BurnsideOdd.TowerFull m n τ 0 ⊤}
+  (keep : Burnside253.Direct.Retains T (2 * τ + 1)) (ht : 3 ≤ τ) (hn : 1 ≤ n)
+  (hspec : ∀ (r : ℕ), r ≠ 2 → T.RelSpecAt r) : T.K = Subgroup.normalClosure (BurnsideOdd.powers m n)
+'Burnside253.Direct.kernel_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Burnside253.Direct.separation75 (res : Burnside253.Paths.Hub.ReducedStep 195) :
+  Set.InjOn (Burnside253.Binary.image 195) {w | FreeGroup.IsReduced w ∧ Burnside253.Direct.Avoids 75 w}
+'Burnside253.Direct.separation75' depends on axioms: [propext, Classical.choice, Quot.sound]

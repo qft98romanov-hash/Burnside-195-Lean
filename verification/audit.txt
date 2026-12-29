@@ -1,0 +1,6 @@
+Project declarations 21803, theorem declarations 19172, nonempty modules 803
+Transitive closure 32577
+Axiom Quot.sound
+Axiom Classical.choice
+Axiom propext
+Audit complete.

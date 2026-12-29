@@ -1,0 +1,4 @@
+Checked Burnside253.Binary.direct195 including 25466 names. No previous infinitude conclusion.
+Checked Burnside253.Binary.ball195 including 25451 names. No previous infinitude conclusion.
+Checked Burnside253.Binary.binary_ball including 24352 names. No previous infinitude conclusion.
+Checked Burnside253.Binary.separation45 including 24287 names. No previous infinitude conclusion.

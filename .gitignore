@@ -1,0 +1,10 @@
+/.lake/
+/local-check/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.olean.ir
+.DS_Store
+Thumbs.db
+Desktop.ini

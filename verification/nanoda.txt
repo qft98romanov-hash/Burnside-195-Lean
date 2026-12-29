@@ -1,0 +1,276 @@
+theorem Burnside253.infinite195 :
+  Infinite
+    (HasQuotient.Quotient (FreeGroup (Fin (OfNat.ofNat 2)))
+      (Subgroup.normalClosure
+        (Set.ofPred
+          (fun (g : FreeGroup (Fin (OfNat.ofNat 2))) =>
+          Exists
+            (fun (x : FreeGroup (Fin (OfNat.ofNat 2))) => Eq g (HPow.hPow x (OfNat.ofNat 195))))))) :=
+  _
+
+theorem Burnside253.infinite_all_bases195.{u} (ι : Type u) :
+  forall [inst._@.Burnside253.Final195.3554588070._hygCtx._hyg.3 : Nontrivial ι],
+  Infinite
+    (HasQuotient.Quotient (FreeGroup ι)
+      (Subgroup.normalClosure
+        (Set.ofPred
+          (fun (g : FreeGroup ι) =>
+          Exists (fun (x : FreeGroup ι) => Eq g (HPow.hPow x (OfNat.ofNat 195))))))) :=
+  _
+
+theorem Burnside253.infinite_multiples195.{u} (ι : Type u) :
+  forall [inst._@.Burnside253.Final195.1253025040._hygCtx._hyg.3 : Nontrivial ι] (n : Nat),
+  Dvd.dvd (OfNat.ofNat 195) n → Infinite
+    (HasQuotient.Quotient (FreeGroup ι) (Burnside253.powersOn ι n)) :=
+  _
+
+theorem Burnside253.narrow_195 : Burnside253.NarrowStep195 := _
+
+theorem Burnside253.reduced_195 : Burnside253.Paths.Hub.ReducedStep (OfNat.ofNat 195) := _
+
+theorem Burnside253.Binary.direct195 :
+  Infinite (BurnsideOdd.Burnside (OfNat.ofNat 2) (OfNat.ofNat 195)) :=
+  _
+
+theorem Burnside253.Binary.ball195 (r : Nat) :
+  Exists
+    (fun (f : (Fin r → Bool) → BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+    And
+      (forall (x : Fin r → Bool),
+      And (Eq (List.length (f x)) (HMul.hMul (OfNat.ofNat 2) r)) (FreeGroup.IsReduced (f x)))
+      (Function.Injective
+        (fun (x : Fin r → Bool) => Burnside253.Binary.image (OfNat.ofNat 195) (f x)))) :=
+  _
+
+theorem Burnside253.Direct.power75 :
+  Set.InjOn (Burnside253.Binary.image (OfNat.ofNat 195))
+    (Set.ofPred
+      (fun (w : BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+      And (FreeGroup.IsReduced w) (Burnside253.Direct.Avoids (OfNat.ofNat 75) w))) :=
+  _
+
+theorem Burnside253.Direct.normal195 :
+  Set.InjOn (Burnside253.Binary.image (OfNat.ofNat 195))
+    (Set.ofPred
+      (fun (w : BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+      And (Burnside253.First.NF (OfNat.ofNat 195) w) (LE.le (List.length w) (OfNat.ofNat 151)))) :=
+  _
+
+theorem Burnside253.Direct.reduced195 :
+  Set.InjOn (Burnside253.Binary.image (OfNat.ofNat 195))
+    (Set.ofPred
+      (fun (w : BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+      And (FreeGroup.IsReduced w) (LE.le (List.length w) (OfNat.ofNat 97)))) :=
+  _
+
+theorem Burnside253.Binary.infinite_binary (n : Nat) (hn : LE.le (OfNat.ofNat 195) n)
+  (ho : Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1)) (h195 : Eq n (OfNat.ofNat 195))
+  (res : Burnside253.Paths.Hub.ReducedStep n) :
+  Infinite (BurnsideOdd.Burnside (OfNat.ofNat 2) n) :=
+  _
+
+theorem Burnside253.Binary.separation45 (n : Nat) (hn : LE.le (OfNat.ofNat 195) n)
+  (ho : Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1)) (h195 : Eq n (OfNat.ofNat 195))
+  (res : Burnside253.Paths.Hub.ReducedStep n) :
+  Set.InjOn (Burnside253.Binary.image n)
+    (Set.ofPred
+      (fun (w : BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+      And (FreeGroup.IsReduced w) (Burnside253.Binary.Avoids45 w))) :=
+  _
+
+theorem Burnside253.Binary.encode_injective (n : Nat) (hn : LE.le (OfNat.ofNat 195) n)
+  (ho : Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1)) (h195 : Eq n (OfNat.ofNat 195))
+  (res : Burnside253.Paths.Hub.ReducedStep n) :
+  Function.Injective (fun (s : List Bool) => Burnside253.Binary.image n (Burnside253.Binary.word s)) :=
+  _
+
+theorem Burnside253.Paths.Hub.product_fast :
+  forall {n k : Nat}
+    {T : BurnsideOdd.TowerFull (OfNat.ofNat 2) n (OfNat.ofNat 10) (OfNat.ofNat 0) (Nat.cast k)}
+    (hn : LE.le (OfNat.ofNat 195) n),
+  Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1) → Burnside253.Selection.UpTo T k → LT.lt
+      (OfNat.ofNat 0) k →
+  Burnside253.Paths.Hub.Mix T → Burnside253.Paths.Hub.Splice6 T →
+  Burnside253.Paths.WindowTurn.NearPay T → Burnside253.Paths.Hub.IH10At _ T :=
+  _
+
+theorem Burnside253.Paths.Hub.selectedTower195 :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 195) n → Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1) → Eq n
+      (OfNat.ofNat 195) →
+  Burnside253.Paths.Hub.ReducedStep n → Exists
+    (fun (T : BurnsideOdd.TowerFull (OfNat.ofNat 2) n (OfNat.ofNat 10) (OfNat.ofNat 0) Top.top) =>
+    forall (r : Nat),
+    Ne r (OfNat.ofNat 2) → BurnsideOdd.Tower.RelSpecAt (BurnsideOdd.TowerFull.toTower T) r) :=
+  _
+
+theorem Burnside253.Paths.Hub.tower_nf :
+  forall {n : Nat} (lb : LE.le (OfNat.ofNat 195) n),
+  Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1) → Eq n (OfNat.ofNat 195) →
+  Burnside253.Paths.Hub.ReducedStep n → (forall (j : Nat)
+      (T :
+        BurnsideOdd.TowerFull (OfNat.ofNat 2) n (OfNat.ofNat 10) (OfNat.ofNat 0)
+          (Nat.cast (HAdd.hAdd j (OfNat.ofNat 1)))),
+    Burnside253.Selection.UpTo T (HAdd.hAdd j (OfNat.ofNat 1)) → Burnside253.Paths.Hub.Mix T →
+    Burnside253.Paths.Hub.Splice6 T → Burnside253.Paths.WindowTurn.NearPay T →
+    Burnside253.Paths.Hub.IH10At _ T) →
+  Exists
+    (fun (T : BurnsideOdd.TowerFull (OfNat.ofNat 2) n (OfNat.ofNat 10) (OfNat.ofNat 0) Top.top) =>
+    And
+      (forall (r : Nat),
+      Ne r (OfNat.ofNat 2) → BurnsideOdd.Tower.RelSpecAt (BurnsideOdd.TowerFull.toTower T) r)
+      (And (Burnside253.Direct.Retains T (HSub.hSub n (OfNat.ofNat 44)))
+        (forall (A : BurnsideOdd.Wd (OfNat.ofNat 2)),
+        Iff (Membership.mem (BurnsideOdd.Tower.Can (BurnsideOdd.TowerFull.toTower T) (OfNat.ofNat 1)) A)
+          (Burnside253.First.NF n A)))) :=
+  _
+
+theorem Burnside253.Paths.Hub.via_residue :
+  forall {n : Nat} (lb : LE.le (OfNat.ofNat 195) n),
+  Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1) → Eq n (OfNat.ofNat 195) →
+  Burnside253.Paths.Hub.ReducedStep n → (forall (j : Nat)
+      (T :
+        BurnsideOdd.TowerFull (OfNat.ofNat 2) n (OfNat.ofNat 10) (OfNat.ofNat 0)
+          (Nat.cast (HAdd.hAdd j (OfNat.ofNat 1)))),
+    Burnside253.Selection.UpTo T (HAdd.hAdd j (OfNat.ofNat 1)) → Burnside253.Paths.Hub.Mix T →
+    Burnside253.Paths.Hub.Splice6 T → Burnside253.Paths.WindowTurn.NearPay T →
+    Burnside253.Paths.Hub.IH10At _ T) →
+  Infinite (BurnsideOdd.Burnside (OfNat.ofNat 2) n) :=
+  _
+
+theorem Burnside253.Paths.WindowTurn.NearPay.step :
+  forall {m n k : Nat} {T : BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0) (Nat.cast k)}
+    {T' :
+      BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0)
+        (Nat.cast (HAdd.hAdd k (OfNat.ofNat 1)))}
+    [inst._@.Burnside253.ResidueCases.2479753423._hygCtx._hyg.42 : Burnside253.Paths.Hub.Stable T]
+    [inst._@.Burnside253.ResidueCases.2479753423._hygCtx._hyg.45 : Burnside253.Paths.Hub.Splice6 T],
+  Burnside253.Paths.Hub.Mix T' → Eq n (OfNat.ofNat 195) → Burnside253.Selection.UpTo T k → LT.lt
+      (OfNat.ofNat 0) k →
+  Eq (BurnsideOdd.Tower.Can (BurnsideOdd.TowerFull.toTower T') (HAdd.hAdd k (OfNat.ofNat 1)))
+      (Burnside253.Paths.Hub.Decided.fixedWords T) →
+  (forall (j : Nat),
+    LE.le j (HAdd.hAdd k (OfNat.ofNat 1)) → Eq
+      (BurnsideOdd.Tower.Rel (BurnsideOdd.TowerFull.toTower T') j)
+      (BurnsideOdd.Tower.Rel
+        (BurnsideOdd.TowerFull.toTower (BurnsideOdd.Ind.setData T (Burnside253.Step.withRoots T)))
+        j)) →
+  Burnside253.Paths.WindowTurn.Remainder T T' → Burnside253.Paths.WindowTurn.NearPay T' :=
+  _
+
+theorem Burnside253.Paths.WindowTurn.hush_impossible :
+  forall {m n k : Nat} {T : BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0) (Nat.cast k)}
+    {hn : LE.le (OfNat.ofNat 1) n} {L P Q Z R X D E a U V M G F : BurnsideOdd.Wd m}
+    [inst._@.Burnside253.HushReject.830300248._hygCtx._hyg.134 : Burnside253.Paths.Hub.Stable T]
+    [inst._@.Burnside253.HushReject.830300248._hygCtx._hyg.137 : Burnside253.Paths.Hub.Splice6 T],
+  Burnside253.Paths.Hub.Prepared T _ L E R U M V D → LE.le (OfNat.ofNat 195) n → Membership.mem
+      (Burnside253.Paths.Hub.Decided.fixedWords T) X →
+  Membership.mem (Burnside253.Paths.Hub.Decided.fixedWords T) Z → List.IsPrefix L X → List.IsSuffix R
+      Z →
+  Not (Burnside253.Paths.Hub.ReachesLeft D L F) → Not (Burnside253.Paths.Hub.ReachesRight D R G) →
+  Burnside253.Paths.WindowTurn.QuietCenter T _ M → Burnside253.Paths.WindowTurn.CheapInput T _ X Z
+      (HAppend.hAppend (HAppend.hAppend U M) V) →
+  Burnside253.Paths.Hub.NewFree T a → Eq D
+      (HAppend.hAppend (HAppend.hAppend P (List.flatten (List.replicate (OfNat.ofNat 113) a))) Q) →
+  LE.le (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 92) (List.length a))) (List.length F) →
+  LE.le (List.length F) (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 94) (List.length a))) →
+  LE.le
+      (HAdd.hAdd (HAdd.hAdd (List.length F) (HMul.hMul (OfNat.ofNat 8) (List.length a))) (List.length G))
+      (List.length D) →
+  (forall {one : LE.le (OfNat.ofNat 1) n} {q : Nat} {I : Burnside253.Paths.Square.Span},
+    Burnside253.Paths.Square.Rich (Burnside253.Paths.nextRoots T _) D q I → LT.lt (List.length P)
+        (Burnside253.Paths.Square.Span.start I) →
+    LT.lt (Burnside253.Paths.Square.Span.stop I)
+        (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 113) (List.length a))) →
+    False) →
+  False :=
+  _
+
+theorem Burnside253.Paths.WindowTurn.no_rich_inside :
+  forall {m n k : Nat} {T : BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0) (Nat.cast k)}
+    {hn : LE.le (OfNat.ofNat 1) n} {L P Q Z R X D E a U V M G F : BurnsideOdd.Wd m}
+    [inst._@.Burnside253.CapNoRich.2197525105._hygCtx._hyg.91 : Burnside253.Paths.Hub.Stable T],
+  Burnside253.Paths.Hub.Mix T → Burnside253.Paths.Hub.Prepared T _ L E R U M V D → LE.le
+      (OfNat.ofNat 195) n →
+  Membership.mem (Burnside253.Paths.Hub.Decided.fixedWords T) X → Membership.mem
+      (Burnside253.Paths.Hub.Decided.fixedWords T) Z →
+  List.IsPrefix L X → List.IsSuffix R Z → Not (Burnside253.Paths.Hub.ReachesLeft D L F) → Not
+      (Burnside253.Paths.Hub.ReachesRight D R G) →
+  Burnside253.Paths.WindowTurn.SplitCenter (Burnside253.Paths.nextRoots T _) M →
+  Burnside253.Paths.Hub.NewFree T a → Eq D
+      (HAppend.hAppend (HAppend.hAppend P (List.flatten (List.replicate (OfNat.ofNat 113) a))) Q) →
+  LE.le (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 92) (List.length a))) (List.length F) →
+  LE.le (List.length F) (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 94) (List.length a))) →
+  LE.le
+      (HAdd.hAdd (HAdd.hAdd (List.length F) (HMul.hMul (OfNat.ofNat 8) (List.length a))) (List.length G))
+      (List.length D) →
+  Not
+    (Exists
+      (fun (q : Nat) =>
+      Exists
+        (fun (I : Burnside253.Paths.Square.Span) =>
+        And (Burnside253.Paths.Square.Rich (Burnside253.Paths.nextRoots T _) D q I)
+          (And (LT.lt (List.length P) (Burnside253.Paths.Square.Span.start I))
+            (LT.lt (Burnside253.Paths.Square.Span.stop I)
+              (HAdd.hAdd (List.length P) (HMul.hMul (OfNat.ofNat 113) (List.length a)))))))) :=
+  _
+
+theorem Burnside253.Paths.WindowTurn.narrow_rank :
+  forall {m n k : Nat} {T : BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0) (Nat.cast k)}
+    {B R W a b H S F : BurnsideOdd.Wd m}
+    {T' :
+      BurnsideOdd.TowerFull m n (OfNat.ofNat 10) (OfNat.ofNat 0)
+        (Nat.cast (HAdd.hAdd k (OfNat.ofNat 1)))}
+    [inst._@.Burnside253.CapRank.2759253487._hygCtx._hyg.106 : Burnside253.Paths.Hub.Stable T]
+    [inst._@.Burnside253.CapRank.2759253487._hygCtx._hyg.109 : Burnside253.Paths.Hub.Splice6 T],
+  Burnside253.Paths.Hub.Mix T → (forall (lb : LE.le (OfNat.ofNat 195) n)
+    (odd : Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 1)),
+  Burnside253.Selection.UpTo T k → LT.lt (OfNat.ofNat 0) k → Eq
+      (BurnsideOdd.Tower.Can (BurnsideOdd.TowerFull.toTower T') (HAdd.hAdd k (OfNat.ofNat 1)))
+      (Burnside253.Paths.Hub.Decided.fixedWords T) →
+  (forall (j : Nat),
+    LE.le j (HAdd.hAdd k (OfNat.ofNat 1)) → Eq
+      (BurnsideOdd.Tower.Rel (BurnsideOdd.TowerFull.toTower T') j)
+      (BurnsideOdd.Tower.Rel
+        (BurnsideOdd.TowerFull.toTower (BurnsideOdd.Ind.setData T (Burnside253.Step.withRoots T)))
+        j)) →
+  Burnside253.Paths.WindowTurn.QuietClear T _ → Burnside253.Paths.WindowTurn.PreviousProduct T _ →
+  Burnside253.Paths.WindowTurn.NoHush T _ → Burnside253.Paths.Ready T' (Burnside253.Step.withRoots T')
+      F H R a S →
+  List.IsPrefix (HAppend.hAppend (HAppend.hAppend H B) W) (List.flatten (List.replicate n a)) → LT.lt
+      (HMul.hMul (OfNat.ofNat 113) (List.length a))
+      (HAdd.hAdd (HAdd.hAdd (List.length H) (List.length B)) (List.length W)) →
+  Burnside253.Selection.Root T' (HAdd.hAdd k (OfNat.ofNat 1)) b → LT.lt (List.length a)
+      (List.length b) →
+  Burnside253.Paths.WindowTurn.RecoverArm T' (HAppend.hAppend (HAppend.hAppend F H) R)
+      (HAppend.hAppend F (HAppend.hAppend H B)) W b →
+  LE.le (HMul.hMul (OfNat.ofNat 92) (List.length a)) (List.length H) → LE.le (List.length H)
+      (HMul.hMul (OfNat.ofNat 94) (List.length a)) →
+  LT.lt (OfNat.ofNat 0) (List.length W) → False) :=
+  _
+
+theorem Burnside253.Direct.kernel_union :
+  forall {m n τ : Nat} {T : BurnsideOdd.TowerFull m n τ (OfNat.ofNat 0) Top.top},
+  Burnside253.Direct.Retains T (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) τ) (OfNat.ofNat 1)) → LE.le
+      (OfNat.ofNat 3) τ →
+  LE.le (OfNat.ofNat 1) n → (forall (r : Nat),
+    Ne r (OfNat.ofNat 2) → BurnsideOdd.Tower.RelSpecAt (BurnsideOdd.TowerFull.toTower T) r) →
+  Eq (BurnsideOdd.Tower.K (BurnsideOdd.TowerFull.toTower T))
+    (Subgroup.normalClosure (BurnsideOdd.powers m n)) :=
+  _
+
+theorem Burnside253.Direct.separation75 (res : Burnside253.Paths.Hub.ReducedStep (OfNat.ofNat 195)) :
+  Set.InjOn (Burnside253.Binary.image (OfNat.ofNat 195))
+    (Set.ofPred
+      (fun (w : BurnsideOdd.Wd (OfNat.ofNat 2)) =>
+      And (FreeGroup.IsReduced w) (Burnside253.Direct.Avoids (OfNat.ofNat 75) w))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 26204 declarations with no errors
